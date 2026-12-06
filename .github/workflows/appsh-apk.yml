@@ -25,12 +25,14 @@ jobs:
         run: yarn install --frozen-lockfile
 
       - name: Build Android APK
+        env:
+          ORG_GRADLE_PROJECT_rnllamaBuildFromSource: "true"
         run: |
           cd android
-          ./gradlew assembleDebug
+          ./gradlew assembleProdDebug
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: Appsh-Android-APK
-          path: android/app/build/outputs/apk/debug/*.apk
+          path: android/app/build/outputs/apk/prod/debug/*.apk
