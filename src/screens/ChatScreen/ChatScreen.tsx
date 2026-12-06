@@ -309,6 +309,8 @@ export const ChatScreen: React.FC = observer(() => {
         style={styles.chat}
         importantForAccessibility={chatCovered ? 'no-hide-descendants' : 'auto'}
         accessibilityElementsHidden={chatCovered}>
+        <AppshOrbHud state={modelStore.isStreaming ? 'speaking' : voiceModeStore.isFullViewOpen ? 'listening' : 'idle'} personaName={activePal?.name || 'Appsh'} />
+        
         <ChatView
           renderBubble={renderBubble}
           messages={chatSessionStore.currentSessionMessages}
