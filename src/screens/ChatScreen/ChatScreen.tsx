@@ -42,7 +42,7 @@ import {ErrorState} from '../../utils/errors';
 import {user, assistant} from '../../utils/chat';
 
 import {VideoPalScreen} from './VideoPalScreen';
-
+import {AppshOrbHud} from '../components/AppshOrbHud';
 const renderBubble = ({
   child,
   message,
